@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:18575:8080"
+    volumes:
+      - desk-state:/state
+volumes:
+  desk-state:
