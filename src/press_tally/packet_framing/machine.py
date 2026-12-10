@@ -6,10 +6,11 @@ from .contracts import (MAGIC,HEADER_LENGTH,CHECKSUM_LENGTH,MIN_PAYLOAD,MAX_PAYL
 
 
 class PacketMachine:
-    def __init__(self,*,start=0,ceiling=MAX_PAYLOAD):
+    def __init__(self,*,start=0,ceiling=MAX_PAYLOAD,peek=False):
         self.start = integer(start,'start',0)
         self.position = self.start
         self.ceiling = integer(ceiling,'payload limit',MIN_PAYLOAD,MAX_PAYLOAD)
+        self.peek = peek
         self.buffer = bytearray()
         self.noise_start = None
         self.discarded = 0
@@ -63,7 +64,10 @@ class PacketMachine:
         payload = bytes(self.buffer[HEADER_LENGTH:HEADER_LENGTH+length])
         expected = unpack_from('>I',self.buffer,HEADER_LENGTH+length)[0]
         bounds = Range(begin,begin+total)
-        frame = Packet(bounds,payload) if crc32(payload)==expected else Packet(bounds,None,'checksum_mismatch')
+        if crc32(payload)==expected:
+            frame = Packet(bounds,payload)
+        else:
+            frame = Packet(bounds,payload if self.peek else None,'checksum_mismatch')
         del self.buffer[:total]
         frames.append(frame)
 

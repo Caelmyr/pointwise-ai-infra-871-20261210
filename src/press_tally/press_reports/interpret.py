@@ -3,6 +3,8 @@ import json
 
 from .contracts import LocatedReport,PressReport
 
+IDENTITY = ('job','edition','bag','stock','sheet','side','seq')
+
 
 def unique_pairs(fields):
     obj = {}
@@ -22,6 +24,28 @@ def interpret(packet):
     except (ValueError,UnicodeError) as error:
         return None,{'range':packet.bounds.fields(),'reason':'invalid_report','detail':str(error)}
     return LocatedReport(record,packet.bounds.fields()).fields(),None
+
+
+def untrusted_hint(payload):
+    try:
+        obj = json.loads(payload.decode('utf-8'),object_pairs_hook=unique_pairs)
+        return PressReport.parse(obj).fields()
+    except (ValueError,UnicodeError):
+        return None
+
+
+def repair_links(defects,hints,records):
+    links = []
+    for defect,hint in zip(defects,hints):
+        if hint is None:
+            continue
+        match = next((record for record in records
+                      if all(record[field]==hint[field] for field in IDENTITY)),None)
+        if match is None:
+            continue
+        links.append({'gap':defect['range'],'by':match['range'],
+                      'report':{field:hint[field] for field in IDENTITY}})
+    return links
 
 
 def summaries(rows):

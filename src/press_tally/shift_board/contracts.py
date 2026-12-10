@@ -4,6 +4,7 @@ from ..encoding import integer,object_value,text
 ACTIONS = {
     'scan':'Read valid and damaged reports from a transport file',
     'proof':'Sign off a material slip for plant reception',
+    'correct':'Sign off a correction slip across located transport gaps',
     'accept':'Record the plant receipt of a permitted face',
     'read-slip':'Reopen the current or original proof slip',
     'receipt':'Open the original press reception receipt',

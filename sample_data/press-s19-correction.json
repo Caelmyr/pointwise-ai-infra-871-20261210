@@ -1,0 +1,56 @@
+{
+  "job": "S19",
+  "edition": 2,
+  "bag": "m7",
+  "station": "desk-west",
+  "run": "delivery-S19",
+  "manifest": [
+    {
+      "bag": "m7",
+      "job": "S19",
+      "edition": 2,
+      "stock": "ry-45",
+      "sheets": [
+        "Q1",
+        "C4"
+      ],
+      "press": "secondary-2",
+      "enabled": true
+    },
+    {
+      "bag": "m6",
+      "job": "S19",
+      "edition": 2,
+      "stock": "ry-46",
+      "sheets": [
+        "Q1",
+        "C4"
+      ],
+      "press": "rotary-8",
+      "enabled": true
+    }
+  ],
+  "stations": [
+    {
+      "station": "desk-west",
+      "press": "secondary-2",
+      "job": "S19",
+      "max_issues": 20,
+      "print_side": "both",
+      "enabled": true
+    },
+    {
+      "station": "desk-east",
+      "press": "rotary-8",
+      "job": "S19",
+      "max_issues": 20,
+      "print_side": "both",
+      "enabled": true
+    }
+  ],
+  "pieces": [
+    "6FBUAIJ7ImJhZyI6Im03IiwiZWRpdGlvbiI6Miwiam9iIjoiUzE5Iiwibm90ZSI6IuWll+WNsOmAmui/hyIsInNlcSI6NDEsInNoZWV0IjoiUTEiLCJzaWRlIjoiZnJvbnQiLCJzdG9jayI6InJ5LTQ1IiwidmVyZGljdCI6InBhc3NlZCJ9z/FzJ+hQVACBeyJiYWciOiJtNyIsImVkaXRpb24iOjIsImpvYiI6IlMxOSIsIm5vdGUiOiLniYjlv4PpgJrov4ciLCJzZXEiOjQyLCJzaGVldCI6IlExIiwic2lkZSI6ImJhY2siLCJzdG9jayI6InJ5LTQ1IiwidmVyZGljdCI6InBhc3NlZCJ9LfTj2ehQVACDeyJiYWciOiJtNyIsImVkaXRpb24iOjIsImpvYiI6IlMxOSIsIm5vdGUiOiLnurjlvKDotbfnmrEiLCJzZXEiOjQzLCJzaGVldCI6IkM0Iiwic2lkZSI6ImJhY2siLCJzdG9jayI6InJ5LTQ1IiwidmVyZGljdCI6InJldHVybmVkIn1ei/o3",
+    "6FBUAIt7ImJhZyI6Im02IiwiZWRpdGlvbiI6Miwiam9iIjoiUzE5Iiwibm90ZSI6IuWkh+eUqOiii+ato+mdoumAmui/hyIsInNlcSI6NDEsInNoZWV0IjoiUTEiLCJzaWRlIjoiZnJvbnQiLCJzdG9jayI6InJ5LTQ2IiwidmVyZGljdCI6InBhc3NlZCJ9wG+bouhQVACKeyJiYWciOiJtNiIsImVkaXRpb24iOjIsImpvYiI6IlMxOSIsIm5vdGUiOiLlpIfnlKjooovog4zpnaLpgJrov4ciLCJzZXEiOjQyLCJzaGVldCI6IlExIiwic2lkZSI6ImJhY2siLCJzdG9jayI6InJ5LTQ2IiwidmVyZGljdCI6InBhc3NlZCJ99IOl9Q==",
+    "6FBUAIF7ImJhZyI6Im03IiwiZWRpdGlvbiI6Miwiam9iIjoiUzE5Iiwibm90ZSI6IueJiOW/g+mAmui/hyIsInNlcSI6NDIsInNoZWV0IjoiUTEiLCJzaWRlIjoiYmFjayIsInN0b2NrIjoicnktNDUiLCJ2ZXJkaWN0IjoicGFzc2VkIn0t9OPY6FBUAIp7ImJhZyI6Im02IiwiZWRpdGlvbiI6Miwiam9iIjoiUzE5Iiwibm90ZSI6IuWkh+eUqOiii+iDjOmdoumAmui/hyIsInNlcSI6NDIsInNoZWV0IjoiUTEiLCJzaWRlIjoiYmFjayIsInN0b2NrIjoicnktNDYiLCJ2ZXJkaWN0IjoicGFzc2VkIn30g6X1"
+  ]
+}

@@ -1,19 +1,25 @@
 from ..encoding import text
 from ..packet_framing.service import packets
-from .interpret import index_by_face,interpret,summaries
+from .interpret import index_by_face,interpret,repair_links,summaries,untrusted_hint
 
 
-def read_reports(request):
+def read_reports(request,*,repairs=False):
     records = []
     defects = []
-    for item in packets(request):
+    hints = []
+    for item in packets(request,peek=repairs):
         report,problem = interpret(item)
         if problem is not None:
             defects.append(problem)
+            if repairs:
+                hints.append(untrusted_hint(item.payload) if item.payload is not None else None)
         else:
             records.append(report)
     bags,outcomes = summaries(records)
-    return {'records':records,'faults':defects,'bags':bags,'verdicts':outcomes}
+    result = {'records':records,'faults':defects,'bags':bags,'verdicts':outcomes}
+    if repairs:
+        result['repairs'] = repair_links(defects,hints,records)
+    return result
 
 
 def find_face(request):

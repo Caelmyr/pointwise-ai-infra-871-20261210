@@ -20,8 +20,8 @@ def pieces(request):
             raise ValueError(f'invalid base64 at piece {offset}') from error
 
 
-def packets(request):
-    reader = PacketMachine(start=request.get('start',0),ceiling=request.get('max_payload',8192))
+def packets(request,*,peek=False):
+    reader = PacketMachine(start=request.get('start',0),ceiling=request.get('max_payload',8192),peek=peek)
     width = integer(request.get('read_size',1024),'read size',1,250000)
     for material in pieces(request):
         for offset in range(0,len(material),width):

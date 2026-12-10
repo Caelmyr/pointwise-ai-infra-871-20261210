@@ -11,10 +11,7 @@ from ..stock_dockets.service import stock
 from .contracts import ACTIONS,BoardScope
 
 
-def analyze(source):
-    observed = read_reports(source)
-    if observed['faults']:
-        raise ValueError('resolve damaged press packets before issuing a handoff')
+def assess(observed,source):
     material = stock(source)
     if not material['ready']:
         raise ValueError('material docket unavailable for handoff')
@@ -30,6 +27,18 @@ def analyze(source):
             'faces':station['accepted'],'withdrawn':station['held'],'excluded':reviewed['excluded']}
 
 
+def analyze(source):
+    observed = read_reports(source)
+    if observed['faults']:
+        raise ValueError('resolve damaged press packets before issuing a handoff')
+    return assess(observed,source)
+
+
+def analyze_correction(source):
+    observed = read_reports(source,repairs=True)
+    return dict(assess(observed,source),gaps=observed['faults'],repairs=observed['repairs'])
+
+
 class Application:
     name = 'Press Tally'
     actions = ACTIONS
@@ -38,7 +47,7 @@ class Application:
         self.book = book.start(filename)
         self.operations = {
             'scan':read_reports,'trace':trace,'report-face':find_face,'proof':self.proof,
-            'accept':self.accept,'read-slip':self.read_slip,'receipt':self.receipt,'status':self.status,
+            'correct':self.correct,'accept':self.accept,'read-slip':self.read_slip,'receipt':self.receipt,'status':self.status,
             'stock':stock,'faces':faces,'stations':stations, 'prepare-feed':author_feed,
             'material-summary':summarize_bag,'transport-report':transport_report,'sequence-board':sequence_board,
         }
@@ -53,6 +62,11 @@ class Application:
         scope = BoardScope.parse(request)
         scope.require_match()
         return book.issue(self.book,request,analyze(scope.source))
+
+    def correct(self,request):
+        scope = BoardScope.parse(request)
+        scope.require_match()
+        return book.issue(self.book,request,analyze_correction(scope.source))
 
     def accept(self,request):
         return book.accept(self.book,request)
